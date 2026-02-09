@@ -12,11 +12,11 @@
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 
   <style>
-    /* mic polish */
     .glass { background: rgba(255,255,255,.75); backdrop-filter: blur(10px); }
     .shadow-soft { box-shadow: 0 10px 30px rgba(0,0,0,.06); }
     .grab { cursor: grab; }
     .grabbing { cursor: grabbing; }
+    .lang-active { background: rgba(15,23,42,.08); }
   </style>
 </head>
 
@@ -26,17 +26,27 @@
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
       <div>
         <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium bg-indigo-100 text-indigo-700">
-          🗣️ Meeting Flow
+          🗣️ <span data-i18n="appTag">Meeting Flow</span>
         </div>
-        <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight">Rândul la vorbit</h1>
-        <p class="mt-1 text-slate-600">Tragi numele în ordine, pornești 2 minute, marchezi “a vorbit”.</p>
+        <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="title">Rândul la vorbit</h1>
+        <p class="mt-1 text-slate-600" data-i18n="subtitle">Tragi numele în ordine, pornești 2 minute, marchezi “a vorbit”.</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="btnResetDay" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 shadow-soft">
+        <!-- Language toggle -->
+        <div class="inline-flex rounded-xl border border-slate-200 bg-white/70 shadow-soft overflow-hidden">
+          <button id="langRO" class="px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" type="button" aria-label="Romanian">
+            <span aria-hidden="true">🇷🇴</span><span>RO</span>
+          </button>
+          <button id="langEN" class="px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" type="button" aria-label="English">
+            <span aria-hidden="true">🇬🇧</span><span>EN</span>
+          </button>
+        </div>
+
+        <button id="btnResetDay" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 shadow-soft" data-i18n="resetToday" type="button">
           Reset pe azi
         </button>
-        <button id="btnClearAll" class="px-4 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 shadow-soft">
+        <button id="btnClearAll" class="px-4 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 shadow-soft" data-i18n="clearAll" type="button">
           Șterge tot
         </button>
       </div>
@@ -44,19 +54,22 @@
 
     <!-- Main grid -->
     <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <!-- Left: add people + presets -->
+      <!-- Left -->
       <div class="lg:col-span-1 space-y-4">
         <div class="glass rounded-2xl border border-white/60 shadow-soft p-4">
-          <h2 class="font-semibold">Adaugă coleg</h2>
+          <h2 class="font-semibold" data-i18n="addTeammate">Adaugă coleg</h2>
           <div class="mt-3 flex gap-2">
-            <input id="nameInput" placeholder="Nume (ex: Andrei)" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
-            <button id="btnAdd" class="px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800">
+            <input id="nameInput"
+                   data-i18n-placeholder="namePlaceholder"
+                   placeholder="Nume (ex: Andrei)"
+                   class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
+            <button id="btnAdd" class="px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800" data-i18n="add" type="button">
               Adaugă
             </button>
           </div>
 
           <div class="mt-3">
-            <label class="text-sm text-slate-600">Timer per persoană</label>
+            <label class="text-sm text-slate-600" data-i18n="timerPerPerson">Timer per persoană</label>
             <div class="mt-1 flex gap-2 items-center">
               <select id="durationSelect" class="px-3 py-2 rounded-xl border border-slate-200 bg-white">
                 <option value="120" selected>2:00</option>
@@ -64,53 +77,62 @@
                 <option value="90">1:30</option>
                 <option value="180">3:00</option>
               </select>
-              <span class="text-sm text-slate-500">(se aplică la start)</span>
+              <span class="text-sm text-slate-500" data-i18n="appliesOnStart">(se aplică la start)</span>
             </div>
           </div>
         </div>
 
         <div class="glass rounded-2xl border border-white/60 shadow-soft p-4">
-          <h2 class="font-semibold">Listă rapidă</h2>
-          <p class="mt-1 text-sm text-slate-600">Lipește mai multe nume (câte unul pe linie).</p>
-          <textarea id="bulkInput" rows="6" placeholder="Alexandra&#10;Mihai&#10;Ioana"
-            class="mt-3 w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-300"></textarea>
+          <h2 class="font-semibold" data-i18n="quickList">Listă rapidă</h2>
+          <p class="mt-1 text-sm text-slate-600" data-i18n="quickListDesc">Lipește mai multe nume (câte unul pe linie).</p>
+
+          <textarea id="bulkInput"
+                    rows="6"
+                    data-i18n-placeholder="bulkPlaceholder"
+                    placeholder="Alexandra&#10;Mihai&#10;Ioana"
+                    class="mt-3 w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-300"></textarea>
+
           <div class="mt-2 flex gap-2">
-            <button id="btnBulkAdd" class="px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700">
+            <button id="btnBulkAdd" class="px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700" data-i18n="addList" type="button">
               Adaugă lista
             </button>
-            <button id="btnSave" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50">
+            <button id="btnSave" class="px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50" data-i18n="save" type="button">
               Salvează
             </button>
           </div>
-          <p id="saveHint" class="mt-2 text-xs text-slate-500">Se salvează în browser (local).</p>
+
+          <p id="saveHint" class="mt-2 text-xs text-slate-500" data-i18n="saveHint">Se salvează în browser (local).</p>
         </div>
 
         <div class="rounded-2xl border border-white/60 shadow-soft p-4 bg-white/60">
-          <h2 class="font-semibold">Legendă</h2>
+          <h2 class="font-semibold" data-i18n="legend">Legendă</h2>
           <div class="mt-2 flex flex-wrap gap-2 text-sm">
-            <span class="px-2 py-1 rounded-full bg-slate-100 text-slate-700">N-a vorbit</span>
-            <span class="px-2 py-1 rounded-full bg-amber-100 text-amber-800">Vorbește</span>
-            <span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-800">A vorbit</span>
+            <span class="px-2 py-1 rounded-full bg-slate-100 text-slate-700" data-i18n="statusTodo">N-a vorbit</span>
+            <span class="px-2 py-1 rounded-full bg-amber-100 text-amber-800" data-i18n="statusSpeaking">Vorbește</span>
+            <span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-800" data-i18n="statusDone">A vorbit</span>
           </div>
         </div>
       </div>
 
-      <!-- Right: speaking order list -->
+      <!-- Right -->
       <div class="lg:col-span-2">
         <div class="glass rounded-2xl border border-white/60 shadow-soft p-4">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="font-semibold">Ordinea de azi</h2>
-              <p class="text-sm text-slate-600">Drag & drop pe carduri ca să schimbi ordinea.</p>
+              <h2 class="font-semibold" data-i18n="todaysOrder">Ordinea de azi</h2>
+              <p class="text-sm text-slate-600" data-i18n="orderDesc">Drag & drop pe carduri ca să schimbi ordinea.</p>
             </div>
             <div class="text-sm text-slate-600">
-              Total: <span id="countTotal" class="font-semibold text-slate-900">0</span>
-              · Vorbit: <span id="countDone" class="font-semibold text-slate-900">0</span>
+              <span data-i18n="totalLabel">Total</span>:
+              <span id="countTotal" class="font-semibold text-slate-900">0</span>
+              ·
+              <span data-i18n="spokeLabel">Vorbit</span>:
+              <span id="countDone" class="font-semibold text-slate-900">0</span>
             </div>
           </div>
 
           <div class="mt-4">
-            <div id="emptyState" class="hidden rounded-xl border border-dashed border-slate-300 p-8 text-center text-slate-600 bg-white/50">
+            <div id="emptyState" class="hidden rounded-xl border border-dashed border-slate-300 p-8 text-center text-slate-600 bg-white/50" data-i18n="emptyState">
               Adaugă colegi în stânga. Apoi îi tragi în ordine și pornești timer-ul.
             </div>
             <ul id="list" class="space-y-2"></ul>
@@ -122,9 +144,95 @@
 
 <script>
 (() => {
-  const STORAGE_KEY = "speaking_queue_v1";
+  const STORAGE_KEY = "speaking_queue_v2";
+  const LANG_KEY = "speaking_lang_v1";
+
+  const i18n = {
+    ro: {
+      pageTitle: "Rând la vorbit",
+      appTag: "Meeting Flow",
+      title: "Rândul la vorbit",
+      subtitle: "Tragi numele în ordine, pornești 2 minute, marchezi “a vorbit”.",
+      resetToday: "Reset pe azi",
+      clearAll: "Șterge tot",
+      addTeammate: "Adaugă coleg",
+      namePlaceholder: "Nume (ex: Andrei)",
+      add: "Adaugă",
+      timerPerPerson: "Timer per persoană",
+      appliesOnStart: "(se aplică la start)",
+      quickList: "Listă rapidă",
+      quickListDesc: "Lipește mai multe nume (câte unul pe linie).",
+      bulkPlaceholder: "Alexandra\nMihai\nIoana",
+      addList: "Adaugă lista",
+      save: "Salvează",
+      saveHint: "Se salvează în browser (local).",
+      legend: "Legendă",
+      statusTodo: "N-a vorbit",
+      statusSpeaking: "Vorbește",
+      statusDone: "A vorbit",
+      todaysOrder: "Ordinea de azi",
+      orderDesc: "Drag & drop pe carduri ca să schimbi ordinea.",
+      totalLabel: "Total",
+      spokeLabel: "Vorbit",
+      emptyState: "Adaugă colegi în stânga. Apoi îi tragi în ordine și pornești timer-ul.",
+      dragHint: "Trage de ⠿ ca să schimbi ordinea.",
+      btnStart: "Start",
+      btnStop: "Stop",
+      btnSpoke: "A vorbit",
+      btnReopen: "Reopen",
+      btnRemove: "Șterge",
+      saved: "Salvat ✅",
+      cleared: "Șters ✅",
+      savedHint: "Se salvează în browser (local).",
+    },
+    en: {
+      pageTitle: "Speaking Order",
+      appTag: "Meeting Flow",
+      title: "Speaking Order",
+      subtitle: "Drag names into order, start a 2-minute timer, mark as “spoke”.",
+      resetToday: "Reset for today",
+      clearAll: "Clear all",
+      addTeammate: "Add teammate",
+      namePlaceholder: "Name (e.g., Alex)",
+      add: "Add",
+      timerPerPerson: "Timer per person",
+      appliesOnStart: "(applies on start)",
+      quickList: "Quick list",
+      quickListDesc: "Paste multiple names (one per line).",
+      bulkPlaceholder: "Alex\nMichael\nJoanna",
+      addList: "Add list",
+      save: "Save",
+      saveHint: "Saved locally in your browser.",
+      legend: "Legend",
+      statusTodo: "Not spoken",
+      statusSpeaking: "Speaking",
+      statusDone: "Spoke",
+      todaysOrder: "Today’s order",
+      orderDesc: "Drag & drop cards to change the order.",
+      totalLabel: "Total",
+      spokeLabel: "Spoke",
+      emptyState: "Add teammates on the left. Then drag them into order and start the timer.",
+      dragHint: "Drag ⠿ to reorder.",
+      btnStart: "Start",
+      btnStop: "Stop",
+      btnSpoke: "Spoke",
+      btnReopen: "Reopen",
+      btnRemove: "Remove",
+      saved: "Saved ✅",
+      cleared: "Cleared ✅",
+      savedHint: "Saved locally in your browser.",
+    }
+  };
+
+  let lang = (localStorage.getItem(LANG_KEY) || "ro").toLowerCase();
+  if (!i18n[lang]) lang = "ro";
+
+  const t = (key) => (i18n[lang] && i18n[lang][key]) ? i18n[lang][key] : key;
 
   const el = {
+    langRO: document.getElementById("langRO"),
+    langEN: document.getElementById("langEN"),
+
     nameInput: document.getElementById("nameInput"),
     btnAdd: document.getElementById("btnAdd"),
     bulkInput: document.getElementById("bulkInput"),
@@ -143,10 +251,40 @@
   // Model:
   // person = { id, name, status: "todo"|"speaking"|"done", remainingSec, durationSec, startedAt }
   let people = [];
-  let activeTimerId = null; // setInterval id
+  let activeTimerId = null;
   let activePersonId = null;
 
   const uid = () => Math.random().toString(16).slice(2) + Date.now().toString(16);
+
+  function applyLangUI() {
+    document.documentElement.lang = lang === "en" ? "en" : "ro";
+    document.title = t("pageTitle");
+
+    // mark active button
+    el.langRO.classList.toggle("lang-active", lang === "ro");
+    el.langEN.classList.toggle("lang-active", lang === "en");
+
+    // static texts
+    document.querySelectorAll("[data-i18n]").forEach(node => {
+      const key = node.getAttribute("data-i18n");
+      if (!key) return;
+      node.textContent = t(key);
+    });
+
+    // placeholders
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(node => {
+      const key = node.getAttribute("data-i18n-placeholder");
+      if (!key) return;
+      node.setAttribute("placeholder", t(key));
+    });
+
+    // if saveHint currently is the default sentence, keep it aligned
+    if (!el.saveHint.textContent.includes("✅")) {
+      el.saveHint.textContent = t("savedHint");
+    }
+
+    render(); // also updates dynamic labels
+  }
 
   function load() {
     try {
@@ -154,7 +292,7 @@
       if (!raw) return;
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return;
-      // sanitize
+
       people = parsed.map(p => ({
         id: String(p.id || uid()),
         name: String(p.name || "").slice(0, 80),
@@ -164,15 +302,18 @@
         startedAt: p.startedAt ? Number(p.startedAt) : null,
       })).filter(p => p.name.trim().length > 0);
 
-      // if there was a speaking person, stop it safely (avoid weird resumes)
-      people = people.map(p => p.status === "speaking" ? ({...p, status:"todo", startedAt:null, remainingSec: p.durationSec}) : p);
+      // avoid resuming "speaking" after refresh
+      people = people.map(p => p.status === "speaking"
+        ? ({...p, status:"todo", startedAt:null, remainingSec: p.durationSec})
+        : p
+      );
     } catch {}
   }
 
   function save() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(people));
-    el.saveHint.textContent = "Salvat ✅";
-    setTimeout(() => (el.saveHint.textContent = "Se salvează în browser (local)."), 1200);
+    el.saveHint.textContent = t("saved");
+    setTimeout(() => (el.saveHint.textContent = t("savedHint")), 1200);
   }
 
   function formatMMSS(sec) {
@@ -201,13 +342,15 @@
   }
 
   function startTimer(personId) {
-    // stop existing
     stopAnyTimer();
 
-    // set chosen duration from dropdown for this start
-    const duration = parseInt(el.durationSelect.value, 10);
+    const duration = parseInt(el.durationSelect.value, 10) || 120;
     people = people.map(p => {
-      if (p.id !== personId) return (p.status === "speaking" ? {...p, status:"todo", startedAt:null, remainingSec:p.durationSec} : p);
+      if (p.id !== personId) {
+        return (p.status === "speaking")
+          ? {...p, status:"todo", startedAt:null, remainingSec:p.durationSec}
+          : p;
+      }
       return { ...p, durationSec: duration, remainingSec: duration, status:"speaking", startedAt: Date.now() };
     });
 
@@ -223,10 +366,13 @@
 
       const current = people.find(p => p.id === activePersonId);
       if (current && current.remainingSec <= 0) {
-        // auto done
-        people = people.map(p => p.id === activePersonId ? ({...p, status:"done", startedAt:null, remainingSec:0}) : p);
+        people = people.map(p => p.id === activePersonId
+          ? ({...p, status:"done", startedAt:null, remainingSec:0})
+          : p
+        );
         stopAnyTimer();
-        // beep (subtle)
+
+        // subtle beep
         try {
           const ctx = new (window.AudioContext || window.webkitAudioContext)();
           const o = ctx.createOscillator();
@@ -248,8 +394,10 @@
   function stopTimer(personId) {
     const p = people.find(x => x.id === personId);
     if (p?.status === "speaking") {
-      // keep as todo but preserve remaining? pentru MVP: reset to full
-      people = people.map(x => x.id === personId ? ({...x, status:"todo", startedAt:null, remainingSec:x.durationSec}) : x);
+      people = people.map(x => x.id === personId
+        ? ({...x, status:"todo", startedAt:null, remainingSec:x.durationSec})
+        : x
+      );
     }
     stopAnyTimer();
     render();
@@ -281,9 +429,13 @@
   }
 
   function badge(status) {
-    if (status === "done") return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">A vorbit</span>`;
-    if (status === "speaking") return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-900">Vorbește</span>`;
-    return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">N-a vorbit</span>`;
+    if (status === "done") {
+      return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">${escapeHtml(t("statusDone"))}</span>`;
+    }
+    if (status === "speaking") {
+      return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-900">${escapeHtml(t("statusSpeaking"))}</span>`;
+    }
+    return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">${escapeHtml(t("statusTodo"))}</span>`;
   }
 
   function progressBar(p) {
@@ -314,12 +466,12 @@
       const leftAccent = p.status === "done" ? "bg-emerald-400" : (isSpeaking ? "bg-amber-400" : "bg-indigo-400");
 
       const startBtn = (p.status === "speaking")
-        ? `<button data-act="stop" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm">Stop</button>`
-        : `<button data-act="start" class="px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm">Start</button>`;
+        ? `<button data-act="stop" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm">${escapeHtml(t("btnStop"))}</button>`
+        : `<button data-act="start" class="px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm">${escapeHtml(t("btnStart"))}</button>`;
 
       const doneBtn = (p.status === "done")
-        ? `<button data-act="reset" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm">Reopen</button>`
-        : `<button data-act="done" class="px-3 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-sm">A vorbit</button>`;
+        ? `<button data-act="reset" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm">${escapeHtml(t("btnReopen"))}</button>`
+        : `<button data-act="done" class="px-3 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-sm">${escapeHtml(t("btnSpoke"))}</button>`;
 
       return `
         <li class="group ${bg} ${ring} shadow-soft rounded-2xl overflow-hidden">
@@ -342,7 +494,7 @@
                 <div class="flex items-center gap-2">
                   ${startBtn}
                   ${doneBtn}
-                  <button data-act="remove" class="px-3 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 text-sm">Șterge</button>
+                  <button data-act="remove" class="px-3 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 text-sm">${escapeHtml(t("btnRemove"))}</button>
                 </div>
               </div>
 
@@ -351,7 +503,7 @@
           </div>
 
           <div class="px-4 pb-3 -mt-1 text-xs text-slate-500">
-            Trage de ⠿ ca să schimbi ordinea.
+            ${escapeHtml(t("dragHint"))}
           </div>
 
           <div class="hidden" data-id="${p.id}"></div>
@@ -366,7 +518,7 @@
       if (!personId) return;
 
       li.querySelectorAll("button[data-act]").forEach(btn => {
-        btn.addEventListener("click", (e) => {
+        btn.addEventListener("click", () => {
           const act = btn.getAttribute("data-act");
           if (act === "start") startTimer(personId);
           if (act === "stop") stopTimer(personId);
@@ -437,11 +589,23 @@
     people = [];
     render();
     localStorage.removeItem(STORAGE_KEY);
-    el.saveHint.textContent = "Șters ✅";
-    setTimeout(() => (el.saveHint.textContent = "Se salvează în browser (local)."), 1200);
+    el.saveHint.textContent = t("cleared");
+    setTimeout(() => (el.saveHint.textContent = t("savedHint")), 1200);
   });
 
-  // Drag & drop (SortableJS)
+  // Language events
+  el.langRO.addEventListener("click", () => {
+    lang = "ro";
+    localStorage.setItem(LANG_KEY, lang);
+    applyLangUI();
+  });
+  el.langEN.addEventListener("click", () => {
+    lang = "en";
+    localStorage.setItem(LANG_KEY, lang);
+    applyLangUI();
+  });
+
+  // Drag & drop
   new Sortable(el.list, {
     animation: 160,
     ghostClass: "opacity-50",
@@ -459,6 +623,7 @@
 
   // init
   load();
+  applyLangUI();
   render();
 })();
 </script>
