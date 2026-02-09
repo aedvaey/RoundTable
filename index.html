@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Rând la vorbit</title>
 
-  <!-- Tailwind (UI frumos, rapid) -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- SortableJS (drag & drop foarte smooth) -->
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 
   <style>
@@ -22,23 +19,21 @@
 
 <body class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50 to-sky-50 text-slate-900">
   <div class="max-w-5xl mx-auto px-4 py-8">
-    <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
       <div>
         <div class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium bg-indigo-100 text-indigo-700">
           🗣️ <span data-i18n="appTag">Meeting Flow</span>
         </div>
         <h1 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="title">Rândul la vorbit</h1>
-        <p class="mt-1 text-slate-600" data-i18n="subtitle">Tragi numele în ordine, pornești 2 minute, marchezi “a vorbit”.</p>
+        <p class="mt-1 text-slate-600" data-i18n="subtitle">Tragi numele în ordine, pornești 2 minute, pauză cu Stop, și vezi totalul vorbit.</p>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Language toggle -->
         <div class="inline-flex rounded-xl border border-slate-200 bg-white/70 shadow-soft overflow-hidden">
-          <button id="langRO" class="px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" type="button" aria-label="Romanian">
+          <button id="langRO" class="px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" type="button">
             <span aria-hidden="true">🇷🇴</span><span>RO</span>
           </button>
-          <button id="langEN" class="px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" type="button" aria-label="English">
+          <button id="langEN" class="px-3 py-2 text-sm hover:bg-slate-50 flex items-center gap-2" type="button">
             <span aria-hidden="true">🇬🇧</span><span>EN</span>
           </button>
         </div>
@@ -52,17 +47,13 @@
       </div>
     </div>
 
-    <!-- Main grid -->
     <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-4">
-      <!-- Left -->
       <div class="lg:col-span-1 space-y-4">
         <div class="glass rounded-2xl border border-white/60 shadow-soft p-4">
           <h2 class="font-semibold" data-i18n="addTeammate">Adaugă coleg</h2>
           <div class="mt-3 flex gap-2">
-            <input id="nameInput"
-                   data-i18n-placeholder="namePlaceholder"
-                   placeholder="Nume (ex: Andrei)"
-                   class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
+            <input id="nameInput" data-i18n-placeholder="namePlaceholder" placeholder="Nume (ex: Andrei)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-300" />
             <button id="btnAdd" class="px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800" data-i18n="add" type="button">
               Adaugă
             </button>
@@ -86,11 +77,9 @@
           <h2 class="font-semibold" data-i18n="quickList">Listă rapidă</h2>
           <p class="mt-1 text-sm text-slate-600" data-i18n="quickListDesc">Lipește mai multe nume (câte unul pe linie).</p>
 
-          <textarea id="bulkInput"
-                    rows="6"
-                    data-i18n-placeholder="bulkPlaceholder"
-                    placeholder="Alexandra&#10;Mihai&#10;Ioana"
-                    class="mt-3 w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-300"></textarea>
+          <textarea id="bulkInput" rows="6" data-i18n-placeholder="bulkPlaceholder"
+            placeholder="Alexandra&#10;Mihai&#10;Ioana"
+            class="mt-3 w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-300"></textarea>
 
           <div class="mt-2 flex gap-2">
             <button id="btnBulkAdd" class="px-4 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700" data-i18n="addList" type="button">
@@ -109,12 +98,12 @@
           <div class="mt-2 flex flex-wrap gap-2 text-sm">
             <span class="px-2 py-1 rounded-full bg-slate-100 text-slate-700" data-i18n="statusTodo">N-a vorbit</span>
             <span class="px-2 py-1 rounded-full bg-amber-100 text-amber-800" data-i18n="statusSpeaking">Vorbește</span>
+            <span class="px-2 py-1 rounded-full bg-violet-100 text-violet-800" data-i18n="statusPaused">Pauză</span>
             <span class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-800" data-i18n="statusDone">A vorbit</span>
           </div>
         </div>
       </div>
 
-      <!-- Right -->
       <div class="lg:col-span-2">
         <div class="glass rounded-2xl border border-white/60 shadow-soft p-4">
           <div class="flex items-center justify-between gap-2">
@@ -144,7 +133,7 @@
 
 <script>
 (() => {
-  const STORAGE_KEY = "speaking_queue_v2";
+  const STORAGE_KEY = "speaking_queue_v3";
   const LANG_KEY = "speaking_lang_v1";
 
   const i18n = {
@@ -152,7 +141,7 @@
       pageTitle: "Rând la vorbit",
       appTag: "Meeting Flow",
       title: "Rândul la vorbit",
-      subtitle: "Tragi numele în ordine, pornești 2 minute, marchezi “a vorbit”.",
+      subtitle: "Tragi numele în ordine, pornești 2 minute, pauză cu Stop, și vezi totalul vorbit.",
       resetToday: "Reset pe azi",
       clearAll: "Șterge tot",
       addTeammate: "Adaugă coleg",
@@ -169,6 +158,7 @@
       legend: "Legendă",
       statusTodo: "N-a vorbit",
       statusSpeaking: "Vorbește",
+      statusPaused: "Pauză",
       statusDone: "A vorbit",
       todaysOrder: "Ordinea de azi",
       orderDesc: "Drag & drop pe carduri ca să schimbi ordinea.",
@@ -178,9 +168,12 @@
       dragHint: "Trage de ⠿ ca să schimbi ordinea.",
       btnStart: "Start",
       btnStop: "Stop",
+      btnResume: "Continuă",
       btnSpoke: "A vorbit",
       btnReopen: "Reopen",
       btnRemove: "Șterge",
+      spokeTotal: "Total vorbit",
+      timeLeft: "Rămas",
       saved: "Salvat ✅",
       cleared: "Șters ✅",
       savedHint: "Se salvează în browser (local).",
@@ -189,7 +182,7 @@
       pageTitle: "Speaking Order",
       appTag: "Meeting Flow",
       title: "Speaking Order",
-      subtitle: "Drag names into order, start a 2-minute timer, mark as “spoke”.",
+      subtitle: "Drag names into order, start 2 minutes, pause with Stop, and track total speaking time.",
       resetToday: "Reset for today",
       clearAll: "Clear all",
       addTeammate: "Add teammate",
@@ -206,6 +199,7 @@
       legend: "Legend",
       statusTodo: "Not spoken",
       statusSpeaking: "Speaking",
+      statusPaused: "Paused",
       statusDone: "Spoke",
       todaysOrder: "Today’s order",
       orderDesc: "Drag & drop cards to change the order.",
@@ -215,9 +209,12 @@
       dragHint: "Drag ⠿ to reorder.",
       btnStart: "Start",
       btnStop: "Stop",
+      btnResume: "Resume",
       btnSpoke: "Spoke",
       btnReopen: "Reopen",
       btnRemove: "Remove",
+      spokeTotal: "Total spoken",
+      timeLeft: "Left",
       saved: "Saved ✅",
       cleared: "Cleared ✅",
       savedHint: "Saved locally in your browser.",
@@ -226,7 +223,6 @@
 
   let lang = (localStorage.getItem(LANG_KEY) || "ro").toLowerCase();
   if (!i18n[lang]) lang = "ro";
-
   const t = (key) => (i18n[lang] && i18n[lang][key]) ? i18n[lang][key] : key;
 
   const el = {
@@ -248,8 +244,10 @@
     saveHint: document.getElementById("saveHint"),
   };
 
-  // Model:
-  // person = { id, name, status: "todo"|"speaking"|"done", remainingSec, durationSec, startedAt }
+  // person:
+  // { id, name, status: "todo"|"speaking"|"paused"|"done",
+  //   durationSec, remainingSec, spokenSec,
+  //   startedAt, runStartRemainingSec, runStartSpokenSec }
   let people = [];
   let activeTimerId = null;
   let activePersonId = null;
@@ -257,33 +255,26 @@
   const uid = () => Math.random().toString(16).slice(2) + Date.now().toString(16);
 
   function applyLangUI() {
-    document.documentElement.lang = lang === "en" ? "en" : "ro";
+    document.documentElement.lang = (lang === "en") ? "en" : "ro";
     document.title = t("pageTitle");
 
-    // mark active button
     el.langRO.classList.toggle("lang-active", lang === "ro");
     el.langEN.classList.toggle("lang-active", lang === "en");
 
-    // static texts
     document.querySelectorAll("[data-i18n]").forEach(node => {
       const key = node.getAttribute("data-i18n");
-      if (!key) return;
-      node.textContent = t(key);
+      if (key) node.textContent = t(key);
     });
-
-    // placeholders
     document.querySelectorAll("[data-i18n-placeholder]").forEach(node => {
       const key = node.getAttribute("data-i18n-placeholder");
-      if (!key) return;
-      node.setAttribute("placeholder", t(key));
+      if (key) node.setAttribute("placeholder", t(key));
     });
 
-    // if saveHint currently is the default sentence, keep it aligned
     if (!el.saveHint.textContent.includes("✅")) {
       el.saveHint.textContent = t("savedHint");
     }
 
-    render(); // also updates dynamic labels
+    render();
   }
 
   function load() {
@@ -293,18 +284,28 @@
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return;
 
-      people = parsed.map(p => ({
-        id: String(p.id || uid()),
-        name: String(p.name || "").slice(0, 80),
-        status: (p.status === "done" || p.status === "speaking") ? p.status : "todo",
-        durationSec: Number.isFinite(p.durationSec) ? p.durationSec : 120,
-        remainingSec: Number.isFinite(p.remainingSec) ? p.remainingSec : (Number.isFinite(p.durationSec) ? p.durationSec : 120),
-        startedAt: p.startedAt ? Number(p.startedAt) : null,
-      })).filter(p => p.name.trim().length > 0);
+      people = parsed.map(p => {
+        const durationSec = Number.isFinite(p.durationSec) ? p.durationSec : 120;
+        const spokenSec = Number.isFinite(p.spokenSec) ? p.spokenSec : 0;
+        const remainingSec = Number.isFinite(p.remainingSec) ? p.remainingSec : durationSec;
+        const status = (p.status === "done" || p.status === "paused" || p.status === "speaking") ? p.status : "todo";
 
-      // avoid resuming "speaking" after refresh
+        return {
+          id: String(p.id || uid()),
+          name: String(p.name || "").slice(0, 80),
+          status,
+          durationSec,
+          remainingSec,
+          spokenSec,
+          startedAt: null,
+          runStartRemainingSec: null,
+          runStartSpokenSec: null,
+        };
+      }).filter(p => p.name.trim().length > 0);
+
+      // nu reluăm "speaking" după refresh -> îl punem pe paused cu aceeași valoare
       people = people.map(p => p.status === "speaking"
-        ? ({...p, status:"todo", startedAt:null, remainingSec: p.durationSec})
+        ? ({...p, status:"paused", startedAt:null, runStartRemainingSec:null, runStartSpokenSec:null})
         : p
       );
     } catch {}
@@ -316,6 +317,12 @@
     setTimeout(() => (el.saveHint.textContent = t("savedHint")), 1200);
   }
 
+  function stopAnyTimer() {
+    if (activeTimerId) clearInterval(activeTimerId);
+    activeTimerId = null;
+    activePersonId = null;
+  }
+
   function formatMMSS(sec) {
     sec = Math.max(0, Math.floor(sec));
     const m = Math.floor(sec / 60);
@@ -323,35 +330,30 @@
     return `${m}:${String(s).padStart(2, "0")}`;
   }
 
-  function stopAnyTimer() {
-    if (activeTimerId) {
-      clearInterval(activeTimerId);
-      activeTimerId = null;
-    }
-    activePersonId = null;
-  }
-
-  function setStatus(personId, status) {
-    people = people.map(p => {
-      if (p.id !== personId) return p;
-      if (status === "todo") return { ...p, status:"todo", startedAt:null, remainingSec: p.durationSec };
-      if (status === "done") return { ...p, status:"done", startedAt:null, remainingSec: 0 };
-      if (status === "speaking") return { ...p, status:"speaking", startedAt: Date.now(), remainingSec: p.durationSec };
-      return p;
-    });
-  }
-
-  function startTimer(personId) {
+  function startOrResume(personId) {
+    // oprește orice rulează
     stopAnyTimer();
 
-    const duration = parseInt(el.durationSelect.value, 10) || 120;
+    const selectedDuration = parseInt(el.durationSelect.value, 10) || 120;
+
     people = people.map(p => {
-      if (p.id !== personId) {
-        return (p.status === "speaking")
-          ? {...p, status:"todo", startedAt:null, remainingSec:p.durationSec}
-          : p;
-      }
-      return { ...p, durationSec: duration, remainingSec: duration, status:"speaking", startedAt: Date.now() };
+      if (p.id !== personId) return p;
+
+      // dacă e nou (todo), aplic durata selectată la start
+      const durationSec = (p.status === "todo") ? selectedDuration : p.durationSec;
+
+      // dacă e todo -> pornește de la durata completă
+      const remainingSec = (p.status === "todo") ? durationSec : Math.max(0, p.remainingSec);
+
+      return {
+        ...p,
+        status: "speaking",
+        durationSec,
+        remainingSec,
+        startedAt: Date.now(),
+        runStartRemainingSec: remainingSec,
+        runStartSpokenSec: p.spokenSec || 0,
+      };
     });
 
     activePersonId = personId;
@@ -359,31 +361,50 @@
     activeTimerId = setInterval(() => {
       people = people.map(p => {
         if (p.id !== activePersonId) return p;
-        const elapsed = Math.floor((Date.now() - (p.startedAt || Date.now())) / 1000);
-        const remaining = Math.max(0, p.durationSec - elapsed);
-        return { ...p, remainingSec: remaining };
+
+        const startAt = p.startedAt || Date.now();
+        const elapsed = Math.floor((Date.now() - startAt) / 1000);
+
+        const startRem = Number.isFinite(p.runStartRemainingSec) ? p.runStartRemainingSec : p.remainingSec;
+        const startSpoken = Number.isFinite(p.runStartSpokenSec) ? p.runStartSpokenSec : (p.spokenSec || 0);
+
+        const newRemaining = Math.max(0, startRem - elapsed);
+        const newSpoken = startSpoken + Math.min(elapsed, startRem); // nu trece peste cât avea rămas
+
+        // auto done
+        if (newRemaining <= 0) {
+          // beep
+          try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g); g.connect(ctx.destination);
+            o.type = "sine"; o.frequency.value = 880;
+            g.gain.value = 0.03;
+            o.start();
+            setTimeout(() => { o.stop(); ctx.close(); }, 160);
+          } catch {}
+
+          // oprește timer global
+          stopAnyTimer();
+
+          return {
+            ...p,
+            status: "done",
+            remainingSec: 0,
+            spokenSec: newSpoken,
+            startedAt: null,
+            runStartRemainingSec: null,
+            runStartSpokenSec: null,
+          };
+        }
+
+        return {
+          ...p,
+          remainingSec: newRemaining,
+          spokenSec: newSpoken,
+        };
       });
-
-      const current = people.find(p => p.id === activePersonId);
-      if (current && current.remainingSec <= 0) {
-        people = people.map(p => p.id === activePersonId
-          ? ({...p, status:"done", startedAt:null, remainingSec:0})
-          : p
-        );
-        stopAnyTimer();
-
-        // subtle beep
-        try {
-          const ctx = new (window.AudioContext || window.webkitAudioContext)();
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
-          o.connect(g); g.connect(ctx.destination);
-          o.type = "sine"; o.frequency.value = 880;
-          g.gain.value = 0.03;
-          o.start();
-          setTimeout(() => { o.stop(); ctx.close(); }, 160);
-        } catch {}
-      }
 
       render();
     }, 250);
@@ -391,27 +412,51 @@
     render();
   }
 
-  function stopTimer(personId) {
-    const p = people.find(x => x.id === personId);
-    if (p?.status === "speaking") {
-      people = people.map(x => x.id === personId
-        ? ({...x, status:"todo", startedAt:null, remainingSec:x.durationSec})
-        : x
-      );
-    }
+  function pause(personId) {
+    // calculează cât a trecut și “îngheață”
+    people = people.map(p => {
+      if (p.id !== personId) return p;
+      if (p.status !== "speaking") return p;
+
+      const startAt = p.startedAt || Date.now();
+      const elapsed = Math.floor((Date.now() - startAt) / 1000);
+
+      const startRem = Number.isFinite(p.runStartRemainingSec) ? p.runStartRemainingSec : p.remainingSec;
+      const startSpoken = Number.isFinite(p.runStartSpokenSec) ? p.runStartSpokenSec : (p.spokenSec || 0);
+
+      const newRemaining = Math.max(0, startRem - elapsed);
+      const newSpoken = startSpoken + Math.min(elapsed, startRem);
+
+      return {
+        ...p,
+        status: "paused",
+        remainingSec: newRemaining,
+        spokenSec: newSpoken,
+        startedAt: null,
+        runStartRemainingSec: null,
+        runStartSpokenSec: null,
+      };
+    });
+
     stopAnyTimer();
     render();
   }
 
   function markDone(personId) {
     if (activePersonId === personId) stopAnyTimer();
-    setStatus(personId, "done");
+    people = people.map(p => p.id === personId
+      ? ({...p, status:"done", remainingSec: 0, startedAt:null, runStartRemainingSec:null, runStartSpokenSec:null})
+      : p
+    );
     render();
   }
 
   function resetPerson(personId) {
     if (activePersonId === personId) stopAnyTimer();
-    setStatus(personId, "todo");
+    people = people.map(p => p.id === personId
+      ? ({...p, status:"todo", remainingSec: p.durationSec, startedAt:null, runStartRemainingSec:null, runStartSpokenSec:null})
+      : p
+    );
     render();
   }
 
@@ -422,19 +467,14 @@
   }
 
   function counts() {
-    const total = people.length;
-    const done = people.filter(p => p.status === "done").length;
-    el.countTotal.textContent = total;
-    el.countDone.textContent = done;
+    el.countTotal.textContent = people.length;
+    el.countDone.textContent = people.filter(p => p.status === "done").length;
   }
 
   function badge(status) {
-    if (status === "done") {
-      return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">${escapeHtml(t("statusDone"))}</span>`;
-    }
-    if (status === "speaking") {
-      return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-900">${escapeHtml(t("statusSpeaking"))}</span>`;
-    }
+    if (status === "done") return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">${escapeHtml(t("statusDone"))}</span>`;
+    if (status === "speaking") return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-900">${escapeHtml(t("statusSpeaking"))}</span>`;
+    if (status === "paused") return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-violet-100 text-violet-900">${escapeHtml(t("statusPaused"))}</span>`;
     return `<span class="px-2 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">${escapeHtml(t("statusTodo"))}</span>`;
   }
 
@@ -448,8 +488,8 @@
           <div class="h-2 bg-indigo-500" style="width:${pct}%"></div>
         </div>
         <div class="mt-1 text-xs text-slate-500 flex justify-between">
-          <span>${formatMMSS(rem)}</span>
-          <span>${pct}%</span>
+          <span>${escapeHtml(t("timeLeft"))}: ${formatMMSS(rem)}</span>
+          <span>${escapeHtml(t("spokeTotal"))}: ${formatMMSS(p.spokenSec || 0)}</span>
         </div>
       </div>
     `;
@@ -463,15 +503,23 @@
       const isSpeaking = p.status === "speaking";
       const ring = isSpeaking ? "ring-2 ring-amber-300" : "ring-1 ring-white/60";
       const bg = isSpeaking ? "bg-white" : "bg-white/70";
-      const leftAccent = p.status === "done" ? "bg-emerald-400" : (isSpeaking ? "bg-amber-400" : "bg-indigo-400");
+      const leftAccent =
+        p.status === "done" ? "bg-emerald-400" :
+        p.status === "paused" ? "bg-violet-400" :
+        isSpeaking ? "bg-amber-400" : "bg-indigo-400";
 
-      const startBtn = (p.status === "speaking")
+      // Start / Stop / Resume
+      const primaryBtn = (p.status === "speaking")
         ? `<button data-act="stop" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm">${escapeHtml(t("btnStop"))}</button>`
-        : `<button data-act="start" class="px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm">${escapeHtml(t("btnStart"))}</button>`;
+        : (p.status === "paused")
+          ? `<button data-act="resume" class="px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm">${escapeHtml(t("btnResume"))}</button>`
+          : `<button data-act="start" class="px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-sm">${escapeHtml(t("btnStart"))}</button>`;
 
       const doneBtn = (p.status === "done")
         ? `<button data-act="reset" class="px-3 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm">${escapeHtml(t("btnReopen"))}</button>`
         : `<button data-act="done" class="px-3 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-sm">${escapeHtml(t("btnSpoke"))}</button>`;
+
+      const showBar = (p.status === "speaking" || p.status === "paused" || p.status === "done");
 
       return `
         <li class="group ${bg} ${ring} shadow-soft rounded-2xl overflow-hidden">
@@ -492,13 +540,13 @@
                 </div>
 
                 <div class="flex items-center gap-2">
-                  ${startBtn}
+                  ${primaryBtn}
                   ${doneBtn}
                   <button data-act="remove" class="px-3 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 text-sm">${escapeHtml(t("btnRemove"))}</button>
                 </div>
               </div>
 
-              ${p.status === "speaking" ? progressBar(p) : ""}
+              ${showBar ? progressBar(p) : ""}
             </div>
           </div>
 
@@ -511,7 +559,7 @@
       `;
     }).join("");
 
-    // attach actions
+    // actions
     [...el.list.querySelectorAll("li")].forEach(li => {
       const idEl = li.querySelector("[data-id]");
       const personId = idEl?.getAttribute("data-id");
@@ -520,8 +568,9 @@
       li.querySelectorAll("button[data-act]").forEach(btn => {
         btn.addEventListener("click", () => {
           const act = btn.getAttribute("data-act");
-          if (act === "start") startTimer(personId);
-          if (act === "stop") stopTimer(personId);
+          if (act === "start") startOrResume(personId);
+          if (act === "resume") startOrResume(personId);
+          if (act === "stop") pause(personId);
           if (act === "done") markDone(personId);
           if (act === "reset") resetPerson(personId);
           if (act === "remove") removePerson(personId);
@@ -549,7 +598,10 @@
       status: "todo",
       durationSec: dur,
       remainingSec: dur,
+      spokenSec: 0,
       startedAt: null,
+      runStartRemainingSec: null,
+      runStartSpokenSec: null,
     });
   }
 
@@ -579,7 +631,15 @@
 
   el.btnResetDay.addEventListener("click", () => {
     stopAnyTimer();
-    people = people.map(p => ({...p, status:"todo", startedAt:null, remainingSec:p.durationSec}));
+    // reset status doar, dar păstrează spokenSec (dacă vrei să-l șteargă și pe ăla, îți schimb)
+    people = people.map(p => ({
+      ...p,
+      status:"todo",
+      remainingSec: p.durationSec,
+      startedAt:null,
+      runStartRemainingSec:null,
+      runStartSpokenSec:null
+    }));
     render();
     save();
   });
@@ -593,17 +653,9 @@
     setTimeout(() => (el.saveHint.textContent = t("savedHint")), 1200);
   });
 
-  // Language events
-  el.langRO.addEventListener("click", () => {
-    lang = "ro";
-    localStorage.setItem(LANG_KEY, lang);
-    applyLangUI();
-  });
-  el.langEN.addEventListener("click", () => {
-    lang = "en";
-    localStorage.setItem(LANG_KEY, lang);
-    applyLangUI();
-  });
+  // Language
+  el.langRO.addEventListener("click", () => { lang = "ro"; localStorage.setItem(LANG_KEY, lang); applyLangUI(); });
+  el.langEN.addEventListener("click", () => { lang = "en"; localStorage.setItem(LANG_KEY, lang); applyLangUI(); });
 
   // Drag & drop
   new Sortable(el.list, {
