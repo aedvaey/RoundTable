@@ -1,7 +1,7 @@
 # Rândul la vorbit
 
-Aplicație simplă pentru gestionarea ordinii de vorbit într-un meeting.  
-Utilizatorii pot adăuga participanți, pot schimba ordinea prin drag & drop și pot porni un timer pentru fiecare persoană.
+Rândul la vorbit este un tool ideal pentru un Scrum Master atunci când trebuie să gestioneze ordinea de vorbit într-un round table cu peste 30 de participanți.
+Aplicația ajută la păstrarea unei ordini clare, la urmărirea timpului de vorbit și la evitarea confuziilor în meeting-uri mari.
 
 ## Cum se accesează
 
